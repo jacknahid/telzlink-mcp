@@ -1,0 +1,18 @@
+{
+  "name": "telzlink-mcp",
+  "version": "1.0.0",
+  "description": "TelzLink's API client, command line tool and MCP server: business phone number plans and prices by country.",
+  "mcpName": "com.telzlink/website",
+  "keywords": ["telzlink", "mcp", "mcp-server", "phone number", "ai receptionist", "cli"],
+  "homepage": "https://www.telzlink.com/more-services/developers",
+  "repository": { "type": "git", "url": "git+https://github.com/jacknahid/telzlink-mcp.git" },
+  "bugs": "https://github.com/jacknahid/telzlink-mcp/issues",
+  "license": "MIT",
+  "author": "TelzLink (https://www.telzlink.com)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "telzlink-mcp": "src/cli.mjs", "telzlink": "src/cli.mjs" },
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.mjs" } },
+  "files": ["src", "skills", "plugin.json", "mcp.json", "AGENTS.md"],
+  "scripts": { "test": "node --test" }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "telzlink",
+  "displayName": "TelzLink",
+  "version": "1.0.0",
+  "description": "Look up TelzLink business phone number prices, and work on a TelzLink customer's calls and AI agent.",
+  "homepage": "https://www.telzlink.com/more-services/developers",
+  "license": "MIT",
+  "termsOfServiceUrl": "https://www.telzlink.com/legal/terms"
+}

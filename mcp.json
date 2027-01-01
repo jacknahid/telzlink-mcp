@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json",
+  "mcpServers": {
+    "telzlink": { "type": "streamable-http", "url": "https://www.telzlink.com/mcp" },
+    "telzlink-account": { "type": "streamable-http", "url": "https://app.telzlink.com/api/mcp" }
+  }
+}
