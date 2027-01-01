@@ -19,7 +19,7 @@ Add `--json` for the API's own answer.
 Most MCP clients can use the hosted server at `https://www.telzlink.com/mcp` directly. For a client that only starts local servers:
 
 ```json
-{ "mcpServers": { "telzlink": { "command": "npx", "args": ["-y", "telzlink-mcp"] } } }
+{ "mcpServers": { "telzlink": { "command": "npx", "args": ["-y", "telzlink-mcp", "mcp"] } } }
 ```
 
 Tools: `search`, `fetch` and `get_prices`. All three only read.

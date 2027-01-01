@@ -59,9 +59,10 @@ export async function run(args, { client = new TelzLink(), print = console.log }
 
 // npm starts this file through a link, so the two paths are compared as real files.
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  // Started as `telzlink-mcp`, with no command, it is the MCP server.
+  // With no command it is the MCP server, when started as `telzlink-mcp` or by a program instead of a person at a terminal.
+  // npx starts the package as `telzlink`, so the name alone is not enough.
   const args = process.argv.slice(2);
-  const asServer = !args.length && /telzlink-mcp$/.test(process.argv[1]);
+  const asServer = !args.length && (/telzlink-mcp$/.test(process.argv[1]) || !process.stdin.isTTY);
   run(asServer ? ["mcp"] : args).then(
     (code) => (process.exitCode = code),
     (error) => {

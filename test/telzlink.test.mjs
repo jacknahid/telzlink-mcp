@@ -1,3 +1,8 @@
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { run } from "../src/cli.mjs";
@@ -38,4 +43,18 @@ test("the MCP server passes a message on, keeps quiet for a notification and rep
   assert.equal(limited.id, 8);
   assert.match(limited.error.message, /Too many/);
   assert.equal(JSON.parse(await forward("not json")).error.code, -32700);
+});
+
+test("started by a program with no command, under either name, it is the MCP server", () => {
+  const dir = mkdtempSync(join(tmpdir(), "telzlink-"));
+  try {
+    for (const name of ["telzlink", "telzlink-mcp"]) {
+      const link = join(dir, name);
+      symlinkSync(fileURLToPath(new URL("../src/cli.mjs", import.meta.url)), link);
+      const { stdout } = spawnSync(process.execPath, [link], { input: "not json\n", encoding: "utf8" });
+      assert.equal(JSON.parse(stdout).error.code, -32700, name);
+    }
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
 });

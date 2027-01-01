@@ -3,7 +3,7 @@
   "name": "com.telzlink/website",
   "title": "TelzLink website",
   "description": "Search TelzLink's website and read its plans and phone number prices. No sign-in.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://www.telzlink.com",
   "repository": { "url": "https://github.com/jacknahid/telzlink-mcp", "source": "github" },
   "remotes": [{ "type": "streamable-http", "url": "https://www.telzlink.com/mcp" }]
